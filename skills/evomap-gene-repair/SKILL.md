@@ -24,6 +24,11 @@ permissions: [shell, read, write]
 5. Validate using declared validation steps; rollback on failure
 6. Solidify knowledge: document what was learned
 
+## Sub-strategies (for specific failure modes)
+- **Training crash**: Load `evomap-gene-training-resilience` — frequent checkpointing + auto-resume wrapper
+- **Silent death**: Check unbuffered output, `nvidia-smi`, `dmesg` for OOM
+- **Model mismatch**: Compare checkpoint `model_state` keys against current model init
+
 ## Constraints
 - Max files touched: 20
 - Forbidden paths: `.git`, `node_modules`
